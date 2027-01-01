@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #070708;
+  --color-surface: #0f0f11;
+  --color-surface-hover: #151518;
+  --color-border-hairline: #222226;
+  --color-border-strong: #323238;
+  --color-ink-primary: #f4f4f5;
+  --color-ink-secondary: #a1a1aa;
+  --color-ink-muted: #787882;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink-primary);
+    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  /* High-contrast visible keyboard focus ring */
+  :focus-visible {
+    outline: 2px solid #f4f4f5;
+    outline-offset: 3px;
+  }
+}
+
+/* Compositor-only hero entrance & reveal motion */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-hero-1 {
+  animation: heroFadeUp 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-2 {
+  animation: heroFadeUp 650ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+.animate-hero-3 {
+  animation: heroFadeUp 650ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+}
+
+.animate-hero-4 {
+  animation: heroFadeUp 750ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.animate-modal-backdrop {
+  animation: modalFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-panel {
+  animation: modalPanelIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Minimal scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070708;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272c;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a42;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-1,
+  .animate-hero-2,
+  .animate-hero-3,
+  .animate-hero-4,
+  .animate-modal-backdrop,
+  .animate-modal-panel {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
