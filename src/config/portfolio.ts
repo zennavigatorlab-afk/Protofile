@@ -395,8 +395,7 @@ export const PORTFOLIO_CONFIG = {
   contact: {
     heading: 'Open to thoughtful conversations, collaborations, and ideas worth building.',
     message:
-      'Whether you want to discuss AI research, software experiments, or product ideas, feel free to connect via GitHub or LinkedIn. Email can be added anytime in src/config/portfolio.ts.',
-    /** Example: 'hello@yourdomain.com' — leave null until you choose to publish one. */
-    email: null as string | null,
+      'Whether you want to discuss AI research, software experiments, or product ideas, feel free to send an email directly or connect via GitHub and LinkedIn.',
+    email: 'Zen.navigator.lab@gmail.com',
   },
 } as const;

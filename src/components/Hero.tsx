@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import { ArrowDownRight, Maximize2, X } from 'lucide-react';
+import { ArrowDownRight, Mail, Maximize2, X } from 'lucide-react';
 import { PORTFOLIO_CONFIG } from '../config/portfolio';
 import { ResilientImage } from './ResilientImage';
 import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 
 export function Hero() {
-  const { identity, socials } = PORTFOLIO_CONFIG;
+  const { identity, socials, contact } = PORTFOLIO_CONFIG;
   const [portraitOpen, setPortraitOpen] = useState(false);
 
   useEffect(() => {
@@ -116,7 +116,7 @@ export function Hero() {
               </a>
             </div>
 
-            {/* Social profiles below introduction */}
+            {/* Social & direct email profiles below introduction */}
             <div className="animate-hero-5 mt-10 border-t border-[#222226] pt-6">
               <div className="flex flex-wrap items-center gap-3">
                 <a
@@ -140,6 +140,17 @@ export function Hero() {
                   <LinkedInIcon className="h-4 w-4 shrink-0" />
                   <span>LinkedIn</span>
                 </a>
+
+                {contact.email && (
+                  <a
+                    href={`mailto:${contact.email}`}
+                    aria-label={`Email Prasanna at ${contact.email}`}
+                    className="inline-flex min-h-10 items-center gap-2.5 rounded-md border border-[#222226] bg-[#0F0F11] px-4 py-2 text-sm font-medium text-[#A1A1AA] transition-[border-color,color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#3E3E46] hover:bg-[#151518] hover:text-[#F4F4F5]"
+                  >
+                    <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="truncate max-w-[220px] sm:max-w-none">{contact.email}</span>
+                  </a>
+                )}
               </div>
             </div>
           </div>
