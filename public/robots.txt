@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zenlabprotofile.vercel.app/sitemap.xml
+Sitemap: https://zenlabdev.vercel.app/sitemap.xml
