@@ -57,7 +57,8 @@ export function Navbar() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
-  const handleNavClick = () => {
+  const handleNavClick = (href: string) => {
+    setActiveHref(href);
     setMenuOpen(false);
   };
 
@@ -73,7 +74,8 @@ export function Navbar() {
         {/* Zone 1: Single-element brand wordmark */}
         <a
           href="#home"
-          className="font-display text-base sm:text-lg font-semibold tracking-[0.14em] text-[#F4F4F5] whitespace-nowrap shrink-0"
+          onClick={() => handleNavClick('#home')}
+          className="font-display text-base sm:text-lg font-semibold tracking-[0.14em] text-[#F4F4F5] whitespace-nowrap shrink-0 transition-opacity duration-150 hover:opacity-85"
         >
           {PORTFOLIO_CONFIG.identity.brand}
         </a>
@@ -86,8 +88,9 @@ export function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
+                onClick={() => handleNavClick(item.href)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                className={`relative py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
                   isActive
                     ? 'text-[#F4F4F5]'
                     : 'text-[#A1A1AA] hover:text-[#F4F4F5]'
@@ -96,7 +99,7 @@ export function Navbar() {
                 {item.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute left-0 right-0 -bottom-0.5 h-px bg-[#F4F4F5] origin-left transition-transform duration-200 ${
+                  className={`absolute left-0 right-0 -bottom-0.5 h-px bg-[#F4F4F5] origin-left transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     isActive ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
@@ -109,7 +112,8 @@ export function Navbar() {
         <div className="flex items-center shrink-0">
           <a
             href={contactLink.href}
-            className="hidden md:inline-flex items-center justify-center rounded-md bg-[#F4F4F5] px-4 py-2 text-sm font-medium text-[#070708] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-white"
+            onClick={() => handleNavClick(contactLink.href)}
+            className="hidden md:inline-flex items-center justify-center rounded-md bg-[#F4F4F5] px-4 py-2 text-sm font-medium text-[#070708] whitespace-nowrap shrink-0 transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98]"
           >
             {contactLink.label}
           </a>
@@ -122,26 +126,47 @@ export function Navbar() {
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#222226] text-[#F4F4F5] transition-colors duration-150 hover:border-[#323238] hover:bg-[#121215] md:hidden"
           >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            <span className="relative h-5 w-5">
+              <Menu
+                className={`absolute inset-0 h-5 w-5 transition-[opacity,transform] duration-200 ${
+                  menuOpen ? 'opacity-0 rotate-45 scale-75' : 'opacity-100 rotate-0 scale-100'
+                }`}
+              />
+              <X
+                className={`absolute inset-0 h-5 w-5 transition-[opacity,transform] duration-200 ${
+                  menuOpen ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-45 scale-75'
+                }`}
+              />
+            </span>
           </button>
         </div>
       </div>
 
-      {/* Mobile navigation drawer */}
-      {menuOpen && (
+      {/* Smoothly animated mobile navigation drawer */}
+      <div
+        id="mobile-navigation"
+        aria-hidden={!menuOpen}
+        className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${
+          menuOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+        }`}
+      >
         <nav
-          id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="border-t border-[#222226] bg-[#070708] px-5 py-4 md:hidden"
+          className="min-h-0 border-t border-[#222226] bg-[#070708] px-5"
         >
-          <div className="flex flex-col divide-y divide-[#1A1A1E]">
+          <div
+            className={`flex flex-col divide-y divide-[#1A1A1E] py-3 transition-transform duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              menuOpen ? 'translate-y-0' : '-translate-y-2'
+            }`}
+          >
             {PORTFOLIO_CONFIG.navigation.map((item) => {
               const isActive = activeHref === item.href;
               return (
                 <a
                   key={item.href}
                   href={item.href}
-                  onClick={handleNavClick}
+                  tabIndex={menuOpen ? 0 : -1}
+                  onClick={() => handleNavClick(item.href)}
                   aria-current={isActive ? 'location' : undefined}
                   className={`flex min-h-12 items-center justify-between py-2 text-base font-medium transition-colors duration-150 ${
                     isActive
@@ -158,7 +183,7 @@ export function Navbar() {
             })}
           </div>
         </nav>
-      )}
+      </div>
     </header>
   );
 }

@@ -36,7 +36,7 @@ export function Projects() {
               Selected work &amp; active initiatives.
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-              Each project reflects its real stage—research, in development, or experimental—with optional live links added only once launched.
+              Each project reflects its current stage—research, in development, or experimental—with live links added only once launched.
             </p>
           </div>
 
@@ -44,7 +44,7 @@ export function Projects() {
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="flex flex-wrap items-center gap-1 rounded-lg bg-[#0F0F11] p-1 border border-[#222226]"
+            className="flex flex-wrap items-center gap-1 rounded-lg border border-[#222226] bg-[#0F0F11] p-1"
           >
             {FILTER_OPTIONS.map((option) => {
               const isActive = selectedCategory === option;
@@ -71,8 +71,8 @@ export function Projects() {
         {/* Project cards grid */}
         <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
           {filteredProjects.map((project, idx) => (
-            <Reveal key={project.id} delayMs={idx * 60}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#222226] bg-[#0F0F11] transition-colors duration-200 hover:border-[#323238]">
+            <Reveal key={project.id} delayMs={idx * 75}>
+              <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#222226] bg-[#0F0F11] transition-[transform,border-color,background-color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#3E3E46] hover:bg-[#121215]">
                 <button
                   type="button"
                   onClick={() => setActiveProject(project)}
@@ -119,9 +119,10 @@ export function Projects() {
                     <button
                       type="button"
                       onClick={() => setActiveProject(project)}
-                      className="inline-flex min-h-9 items-center text-sm font-medium text-[#F4F4F5] underline decoration-[#3F3F46] underline-offset-4 transition-colors duration-150 hover:decoration-[#F4F4F5]"
+                      className="inline-flex min-h-9 items-center gap-1.5 text-sm font-medium text-[#F4F4F5] underline decoration-[#3F3F46] underline-offset-4 transition-colors duration-150 hover:decoration-[#F4F4F5]"
                     >
-                      View details
+                      <span>View details</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                     </button>
 
                     {project.liveUrl ? (

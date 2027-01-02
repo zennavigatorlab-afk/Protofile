@@ -18,7 +18,7 @@ export function About() {
 
           {/* Editable biography prose */}
           <Reveal delayMs={80} className="lg:col-span-7">
-            <div className="space-y-5 text-[15px] leading-[1.72] text-[#A1A1AA] sm:text-base max-w-[65ch]">
+            <div className="max-w-[65ch] space-y-5 text-[15px] leading-[1.72] text-[#A1A1AA] sm:text-base">
               {about.paragraphs.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
@@ -26,24 +26,26 @@ export function About() {
           </Reveal>
         </div>
 
-        {/* Clean hairline-divided focus areas row */}
-        <Reveal delayMs={120} className="mt-16 border-t border-[#222226] pt-12">
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Clean hairline-divided focus areas grid */}
+        <div className="mt-16 border-t border-[#222226] pt-12">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {about.focusAreas.map((area, idx) => (
-              <div key={area.title} className="space-y-2.5">
-                <p className="font-mono text-xs tabular-nums text-[#787882]">
-                  {String(idx + 1).padStart(2, '0')}.
-                </p>
-                <h3 className="font-display text-base font-medium text-[#F4F4F5]">
-                  {area.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#A1A1AA]">
-                  {area.detail}
-                </p>
-              </div>
+              <Reveal key={area.title} delayMs={idx * 50}>
+                <div className="space-y-2.5">
+                  <p className="font-mono text-xs tabular-nums text-[#787882]">
+                    {String(idx + 1).padStart(2, '0')}.
+                  </p>
+                  <h3 className="font-display text-base font-medium text-[#F4F4F5]">
+                    {area.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#A1A1AA]">
+                    {area.detail}
+                  </p>
+                </div>
+              </Reveal>
             ))}
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

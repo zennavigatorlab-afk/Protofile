@@ -32,7 +32,7 @@
   }
 
   section[id] {
-    scroll-margin-top: 5.5rem;
+    scroll-margin-top: 5.25rem;
   }
 
   /* High-contrast visible keyboard focus ring */
@@ -42,7 +42,7 @@
   }
 }
 
-/* Compositor-only hero entrance & reveal motion */
+/* Compositor-only hero, portrait, ambient, and modal animations */
 @keyframes heroFadeUp {
   from {
     opacity: 0;
@@ -51,6 +51,37 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes portraitReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ambientFloatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes ambientDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.03);
   }
 }
 
@@ -87,7 +118,23 @@
 }
 
 .animate-hero-4 {
-  animation: heroFadeUp 750ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+  animation: heroFadeUp 650ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
+
+.animate-hero-5 {
+  animation: heroFadeUp 650ms cubic-bezier(0.16, 1, 0.3, 1) 310ms both;
+}
+
+.animate-portrait-reveal {
+  animation: portraitReveal 750ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+}
+
+.animate-float-slow {
+  animation: ambientFloatSlow 8s ease-in-out infinite;
+}
+
+.animate-ambient-drift {
+  animation: ambientDrift 16s ease-in-out infinite;
 }
 
 .animate-modal-backdrop {
@@ -96,6 +143,14 @@
 
 .animate-modal-panel {
   animation: modalPanelIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Minimal dark hairline grid texture for ambient background */
+.bg-subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(244, 244, 245, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 244, 245, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 /* Minimal scrollbar for dark theme */
@@ -125,6 +180,10 @@
   .animate-hero-2,
   .animate-hero-3,
   .animate-hero-4,
+  .animate-hero-5,
+  .animate-portrait-reveal,
+  .animate-float-slow,
+  .animate-ambient-drift,
   .animate-modal-backdrop,
   .animate-modal-panel {
     animation: none !important;
