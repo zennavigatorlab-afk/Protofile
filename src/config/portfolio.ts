@@ -6,32 +6,89 @@
  * achievements, and contact details right here in one place.
  *
  * Honesty & placeholder guidelines:
- * - Leave `liveUrl`, `repoUrl`, and `email` as `null` until you have
- *   verified, active addresses to publish.
- * - Never mark unfinished work as launched or invent expertise levels.
- * - Add verified achievements directly to the `achievements` array below.
+ * - Leave `liveUrl`, `apkUrl`, `webAppUrl`, and `githubUrl` as `null` until you
+ *   have real, verified URLs to publish.
+ * - Never mark unfinished work as live/downloadable or invent expertise levels.
+ * - Add verified features or descriptions directly to each project entry.
  */
 
-export type ProjectCategory = 'AI & Research' | 'Platform' | 'Experiments' | 'Initiative';
+export type ProjectFilterCategory = 'AI' | 'Software' | 'Hardware' | 'Concepts';
+
+export type ProjectGroup =
+  | 'Software & AI'
+  | 'Hardware & Electronics'
+  | 'Innovation Explorations';
+
+export type ProjectStatus =
+  | 'Live'
+  | 'In Development'
+  | 'Research'
+  | 'Experimental'
+  | 'Demonstration'
+  | 'Concept';
+
+export type ProjectIconKey =
+  | 'compass'
+  | 'sparkles'
+  | 'mic'
+  | 'camera'
+  | 'trending-up'
+  | 'book-open'
+  | 'monitor'
+  | 'code'
+  | 'gamepad'
+  | 'layers'
+  | 'mouse-pointer'
+  | 'radio'
+  | 'activity'
+  | 'wifi'
+  | 'network'
+  | 'scan'
+  | 'eye'
+  | 'key'
+  | 'rewind'
+  | 'boxes'
+  | 'share'
+  | 'fingerprint'
+  | 'sliders'
+  | 'lock'
+  | 'file-code'
+  | 'waves'
+  | 'eye-off'
+  | 'wrench'
+  | 'link'
+  | 'battery'
+  | 'shield'
+  | 'cpu'
+  | 'globe'
+  | 'shield-check'
+  | 'usb'
+  | 'shield-alert'
+  | 'lightbulb';
 
 export interface ProjectItem {
   id: string;
   index: string;
   name: string;
-  tagline: string;
+  categoryLabel: string;
+  group: ProjectGroup;
+  filterTags: ProjectFilterCategory[];
+  status: ProjectStatus;
   description: string;
-  details: string[];
-  status: 'Research' | 'In Development' | 'Experimental' | 'Active Initiative';
-  category: ProjectCategory;
-  technologies: string[];
-  image: string;
-  imageAlt: string;
-  /** Set to a full https:// URL once publicly launched. Leave null otherwise. */
-  liveUrl: string | null;
-  /** Optional source repository URL. Leave null if private or not yet published. */
-  repoUrl: string | null;
-  /** Editable timeline label (e.g., "Ongoing"). */
-  timeline: string;
+  /** Factual key points or scope only — never invent unverified features. */
+  keyPoints: string[];
+  icon: ProjectIconKey;
+  /** Optional existing verified image path. Never invent screenshots. */
+  image?: string | null;
+  imageAlt?: string;
+  /** Set to a verified https:// URL once launched. Leave null otherwise. */
+  liveUrl?: string | null;
+  /** Set to a verified APK download URL when available. Leave null otherwise. */
+  apkUrl?: string | null;
+  /** Set to a verified live web app URL when available. Leave null otherwise. */
+  webAppUrl?: string | null;
+  /** Set to a verified GitHub repository URL when public. Leave null otherwise. */
+  githubUrl?: string | null;
 }
 
 export type ExperimentCategory =
@@ -66,7 +123,6 @@ export interface AchievementItem {
   issuer: string;
   date: string;
   description: string;
-  /** Optional proof or verification URL. */
   url?: string | null;
 }
 
@@ -74,6 +130,13 @@ export interface NavItem {
   label: string;
   href: string;
 }
+
+const ZEN_CAM_URLS = {
+  /** Paste your real APK download URL here (e.g. 'https://.../zen-cam.apk'). */
+  apkUrl: null as string | null,
+  /** Paste your live ZEN CAM Web App URL here (e.g. 'https://...'). */
+  webAppUrl: null as string | null,
+};
 
 export const PORTFOLIO_CONFIG = {
   identity: {
@@ -130,13 +193,10 @@ export const PORTFOLIO_CONFIG = {
 
   about: {
     heading: 'Independent builder focused on useful software and clear execution.',
-    /**
-     * Edit these paragraphs anytime to reflect your evolving story.
-     */
     paragraphs: [
       'I am Prasanna, an AI Coder & Developer drawn to the intersection of practical software engineering and applied artificial intelligence. I approach technology by studying how systems work beneath the surface, then prototyping concepts into functional digital tools.',
       'My work centers on artificial intelligence, software development, web technologies, and product building—supported by hands-on technology experiments and independent research. Rather than chasing trends, I focus on strong fundamentals, iterative learning, and honest execution.',
-      'Through personal initiatives including NEXT, ZEN CONNECT, VOLT, and ZEN LAB, I explore how focused research and clean engineering can turn early ideas into useful products.',
+      'Through personal initiatives including NEXT, ZEN CONNECT, VOLT, ZEN CAM, and ZEN LAB, I explore how focused research and clean engineering can turn early ideas into useful products.',
     ],
     focusAreas: [
       {
@@ -166,94 +226,576 @@ export const PORTFOLIO_CONFIG = {
     ],
   },
 
+  zenCam: {
+    name: 'ZEN CAM',
+    category: 'Camera & Scanning Platform',
+    description:
+      'ZEN CAM — A camera and scanning platform designed for simple, practical use.',
+    image: '/src/assets/images/project_zen_cam_1798866461506.jpg',
+    imageAlt:
+      'Minimalist black-and-white macro photograph of a matte black precision camera lens on dark slate',
+    apkUrl: ZEN_CAM_URLS.apkUrl,
+    webAppUrl: ZEN_CAM_URLS.webAppUrl,
+  },
+
+  /**
+   * Complete 38-project directory organized across:
+   * 1. Software & AI (01–11)
+   * 2. Hardware & Electronics (12–14)
+   * 3. Innovation Explorations (15–38)
+   *
+   * Note: Only paste real verified URLs into liveUrl / apkUrl / webAppUrl / githubUrl.
+   * When a liveUrl or apkUrl is set, the project automatically renders in the
+   * Live & Published group with the matching action button.
+   */
   projects: [
-    {
-      id: 'next',
-      index: '01',
-      name: 'NEXT',
-      tagline: 'Independent AI Project Research.',
-      description:
-        'An independent research effort exploring applied AI workflows, problem framing, and practical ways intelligent systems can support everyday product building.',
-      details: [
-        'NEXT serves as a structured sandbox for investigating emerging AI capabilities before turning promising concepts into full software applications.',
-        'Current work centers on documenting technical findings, testing prompt and workflow patterns, and evaluating practical reliability over surface-level demos.',
-        'Project scope evolves organically as experiments reveal what is genuinely useful to build next.',
-      ],
-      status: 'Research',
-      category: 'AI & Research',
-      technologies: ['Python', 'AI Research', 'Product Research'],
-      image: '/src/assets/images/project_next_ai_1798775047405.jpg',
-      imageAlt:
-        'Monochrome macro photograph of stacked smoked glass planes refracting a single soft beam of light',
-      liveUrl: null,
-      repoUrl: null,
-      timeline: 'Ongoing',
-    },
+    // --- Software and AI (1–11) ---
     {
       id: 'zen-connect',
-      index: '02',
+      index: '01',
       name: 'ZEN CONNECT',
-      tagline: 'Opportunities Discovery Platform.',
-      description:
-        'A platform concept designed to make discovering relevant opportunities simpler, clearer, and better organized without clutter or noise.',
-      details: [
-        'ZEN CONNECT focuses on reducing friction when searching for learning paths, collaborations, and meaningful tech opportunities.',
-        'Architecture work prioritizes clean filtering, readable structure, and reliable data workflows backed by modern web tooling.',
-        'Currently in development; no public live link is published yet.',
-      ],
+      categoryLabel: 'Software · Platform',
+      group: 'Software & AI',
+      filterTags: ['Software'],
       status: 'In Development',
-      category: 'Platform',
-      technologies: ['React', 'TypeScript', 'Firebase / Supabase'],
+      description: 'Student opportunities discovery platform.',
+      keyPoints: ['Opportunity discovery focus', 'Student-oriented platform'],
+      icon: 'compass',
       image: '/src/assets/images/project_zen_connect_1798775049054.jpg',
-      imageAlt:
-        'Minimalist high-contrast black-and-white photograph of intersecting architectural concrete walkways',
+      imageAlt: 'Minimalist monochrome photograph of intersecting concrete walkways',
       liveUrl: null,
-      repoUrl: null,
-      timeline: 'In Progress',
+      githubUrl: null,
+    },
+    {
+      id: 'next',
+      index: '02',
+      name: 'NEXT',
+      categoryLabel: 'AI · Research',
+      group: 'Software & AI',
+      filterTags: ['AI'],
+      status: 'Research',
+      description: 'Independent AI research and reliability project.',
+      keyPoints: ['Independent AI research', 'Reliability exploration'],
+      icon: 'sparkles',
+      image: '/src/assets/images/project_next_ai_1798775047405.jpg',
+      imageAlt: 'Monochrome macro photograph of stacked smoked glass planes',
+      liveUrl: null,
+      githubUrl: null,
     },
     {
       id: 'volt',
       index: '03',
       name: 'VOLT',
-      tagline: 'AI and Media Technology Experiments.',
-      description:
-        'A focused series of experiments combining AI tools with modern media workflows, creative production, and interactive digital presentation.',
-      details: [
-        'VOLT explores how software and AI can streamline visual, audio, and creative experimentation for independent builders.',
-        'Each test examines a specific question—from faster asset preparation to cleaner media tooling—and records practical constraints honestly.',
-        'Kept intentionally experimental while refining which ideas deserve dedicated product development.',
-      ],
+      categoryLabel: 'AI · Media Experiments',
+      group: 'Software & AI',
+      filterTags: ['AI'],
       status: 'Experimental',
-      category: 'Experiments',
-      technologies: ['AI Workflows', 'Web Development', 'Media Tech'],
+      description: 'Live audio and video AI experiments.',
+      keyPoints: ['Live audio AI experiments', 'Video AI experiments'],
+      icon: 'mic',
       image: '/src/assets/images/project_volt_media_1798775049064.jpg',
-      imageAlt:
-        'Monochrome macro studio photograph of a knurled matte black optical dial and aperture blades',
+      imageAlt: 'Monochrome macro studio photograph of a matte black optical dial and aperture blades',
       liveUrl: null,
-      repoUrl: null,
-      timeline: 'Ongoing',
+      githubUrl: null,
     },
     {
-      id: 'zen-lab',
+      id: 'zen-cam',
       index: '04',
-      name: 'ZEN LAB',
-      tagline: 'Technology and Product Building Initiative.',
-      description:
-        'An overarching personal initiative bringing together software prototypes, technology research, and disciplined product-building experiments under one roof.',
-      details: [
-        'ZEN LAB provides a consistent home for testing early-stage ideas across web development, automation, electronics curiosity, and structured product design.',
-        'The goal is steady, honest iteration: validate concepts, document lessons learned, and carry strong ideas forward into usable releases.',
-        'Serves as the umbrella workspace connecting research notes and future standalone builds.',
-      ],
-      status: 'Active Initiative',
-      category: 'Initiative',
-      technologies: ['React', 'Python', 'Product Research'],
-      image: '/src/assets/images/project_zen_lab_1798775049596.jpg',
-      imageAlt:
-        'Overhead minimalist black-and-white photograph of a matte black circuit board, calipers, and hardware blocks',
+      name: 'ZEN CAM',
+      categoryLabel: 'Software · Camera & Scanning',
+      group: 'Software & AI',
+      filterTags: ['Software'],
+      status: 'In Development',
+      description: 'Camera and scanning platform designed for simple, practical use.',
+      keyPoints: ['Camera platform', 'Scanning workflows'],
+      icon: 'camera',
+      image: '/src/assets/images/project_zen_cam_1798866461506.jpg',
+      imageAlt: 'Minimalist black-and-white macro photograph of a matte black precision camera lens',
+      apkUrl: ZEN_CAM_URLS.apkUrl,
+      webAppUrl: ZEN_CAM_URLS.webAppUrl,
+      githubUrl: null,
+    },
+    {
+      id: 'zen-flow',
+      index: '05',
+      name: 'ZEN FLOW',
+      categoryLabel: 'AI · Business Intelligence',
+      group: 'Software & AI',
+      filterTags: ['AI', 'Software'],
+      status: 'In Development',
+      description: 'Business Change Intelligence.',
+      keyPoints: ['Business change tracking', 'Structured intelligence concept'],
+      icon: 'trending-up',
       liveUrl: null,
-      repoUrl: null,
-      timeline: 'Ongoing',
+      githubUrl: null,
+    },
+    {
+      id: 'jeyam-tnpsc',
+      index: '06',
+      name: 'JEYAM TNPSC',
+      categoryLabel: 'Software · Education',
+      group: 'Software & AI',
+      filterTags: ['Software'],
+      status: 'In Development',
+      description: 'Tamil and English TNPSC preparation platform.',
+      keyPoints: ['Tamil and English focus', 'TNPSC preparation'],
+      icon: 'book-open',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'jeyam-computer',
+      index: '07',
+      name: 'JEYAM COMPUTER',
+      categoryLabel: 'Software · Website',
+      group: 'Software & AI',
+      filterTags: ['Software'],
+      status: 'In Development',
+      description: 'Computer and e-Sevai shop website.',
+      keyPoints: ['Computer shop presence', 'e-Sevai services website'],
+      icon: 'monitor',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'alpha-coder',
+      index: '08',
+      name: 'ALPHA CODER',
+      categoryLabel: 'Software · Developer Tool',
+      group: 'Software & AI',
+      filterTags: ['AI', 'Software'],
+      status: 'Concept',
+      description: 'Workspace for vibe coders.',
+      keyPoints: ['Developer workspace concept', 'AI-assisted coding focus'],
+      icon: 'code',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'zen-playverse',
+      index: '09',
+      name: 'ZEN PLAYVERSE',
+      categoryLabel: 'Software · Concept',
+      group: 'Software & AI',
+      filterTags: ['Software', 'Concepts'],
+      status: 'Concept',
+      description: 'QR-based multiplayer gaming concept.',
+      keyPoints: ['QR-based entry concept', 'Multiplayer gaming'],
+      icon: 'gamepad',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'zen-builder',
+      index: '10',
+      name: 'ZEN BUILDER',
+      categoryLabel: 'Software · Concept',
+      group: 'Software & AI',
+      filterTags: ['Software', 'Concepts'],
+      status: 'Concept',
+      description: 'Product-building workspace concept.',
+      keyPoints: ['Product-building focus', 'Workspace concept'],
+      icon: 'layers',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'tapask',
+      index: '11',
+      name: 'TapAsk',
+      categoryLabel: 'AI · Plugin Concept',
+      group: 'Software & AI',
+      filterTags: ['AI', 'Concepts'],
+      status: 'Concept',
+      description: 'AI assumption correction plugin concept.',
+      keyPoints: ['Assumption correction focus', 'Plugin concept'],
+      icon: 'mouse-pointer',
+      liveUrl: null,
+      githubUrl: null,
+    },
+
+    // --- Hardware and Electronics (12–14) ---
+    {
+      id: 'nrf-box',
+      index: '12',
+      name: 'NRF BOX',
+      categoryLabel: 'Hardware · Electronics',
+      group: 'Hardware & Electronics',
+      filterTags: ['Hardware'],
+      status: 'Experimental',
+      description: 'Wireless research electronics project.',
+      keyPoints: ['Wireless research focus', 'Electronics project'],
+      icon: 'radio',
+      image: '/src/assets/images/project_zen_lab_1798775049596.jpg',
+      imageAlt: 'Overhead minimalist black-and-white photograph of a matte black circuit board and hardware blocks',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'protocol-zero',
+      index: '13',
+      name: 'PROTOCOL ZERO',
+      categoryLabel: 'Hardware · Wireless Demo',
+      group: 'Hardware & Electronics',
+      filterTags: ['Hardware'],
+      status: 'Demonstration',
+      description: 'Wireless signal monitoring demonstration.',
+      keyPoints: ['Signal monitoring', 'Wireless demonstration'],
+      icon: 'activity',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'zen-ghost-x',
+      index: '14',
+      name: 'ZEN GHOST X',
+      categoryLabel: 'Hardware · Concept',
+      group: 'Hardware & Electronics',
+      filterTags: ['Hardware', 'Concepts'],
+      status: 'Concept',
+      description: 'Wireless research instrument concept.',
+      keyPoints: ['Wireless research focus', 'Instrument concept'],
+      icon: 'wifi',
+      liveUrl: null,
+      githubUrl: null,
+    },
+
+    // --- Innovation Explorations (15–38) ---
+    {
+      id: 'project-nexus',
+      index: '15',
+      name: 'PROJECT NEXUS',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'network',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'zen-connect-edge-sense',
+      index: '16',
+      name: 'ZEN CONNECT EDGE / SENSE',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'scan',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'sightmind',
+      index: '17',
+      name: 'SIGHTMIND',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'eye',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'keystone',
+      index: '18',
+      name: 'KEYSTONE',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'key',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'rewind',
+      index: '19',
+      name: 'REWIND',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'rewind',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'modukey',
+      index: '20',
+      name: 'MODUKEY',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'boxes',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'shareport',
+      index: '21',
+      name: 'SHAREPORT',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'share',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'touchbridge',
+      index: '22',
+      name: 'TOUCHBRIDGE',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'fingerprint',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'reform',
+      index: '23',
+      name: 'REFORM',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'sliders',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'universal-token',
+      index: '24',
+      name: 'UNIVERSAL TOKEN',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'lock',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'zen-shift',
+      index: '25',
+      name: 'ZEN SHIFT',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'file-code',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'rf-map-x',
+      index: '26',
+      name: 'RF-MAP X',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'waves',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'see-through',
+      index: '27',
+      name: 'SEE-THROUGH',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'eye-off',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'repair',
+      index: '28',
+      name: 'REPAIR',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'wrench',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'silentlink',
+      index: '29',
+      name: 'SILENTLINK',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'link',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'energymind',
+      index: '30',
+      name: 'ENERGYMIND',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'battery',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'safezone',
+      index: '31',
+      name: 'SAFEZONE',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'shield',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'adapt',
+      index: '32',
+      name: 'ADAPT',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'cpu',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'lostless',
+      index: '33',
+      name: 'LOSTLESS',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'lightbulb',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'microguard',
+      index: '34',
+      name: 'MICROGUARD',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'shield-check',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'physical-internet',
+      index: '35',
+      name: 'PHYSICAL INTERNET',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'globe',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'zen-trustbeacon',
+      index: '36',
+      name: 'ZEN TRUSTBEACON',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'radio',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'zen-usb-guardian',
+      index: '37',
+      name: 'ZEN USB GUARDIAN',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'usb',
+      liveUrl: null,
+      githubUrl: null,
+    },
+    {
+      id: 'zen-tampertrace',
+      index: '38',
+      name: 'ZEN TAMPERTRACE',
+      categoryLabel: 'Innovation Exploration',
+      group: 'Innovation Explorations',
+      filterTags: ['Concepts'],
+      status: 'Concept',
+      description: 'Innovation exploration concept. Scope and notes editable in portfolio configuration.',
+      keyPoints: ['Concept stage exploration'],
+      icon: 'shield-alert',
+      liveUrl: null,
+      githubUrl: null,
     },
   ] satisfies ProjectItem[],
 
@@ -379,16 +921,6 @@ export const PORTFOLIO_CONFIG = {
 
   /**
    * Intentionally left empty to avoid fabricated awards, certificates, or scores.
-   * To add a verified achievement later, insert an object following this format:
-   *
-   * {
-   *   id: 'unique-id',
-   *   title: 'Verified Achievement Title',
-   *   issuer: 'Organization or Event Name',
-   *   date: 'Month Year',
-   *   description: 'Short factual summary of the achievement.',
-   *   url: null,
-   * }
    */
   achievements: [] as AchievementItem[],
 

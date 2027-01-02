@@ -12,6 +12,7 @@ import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { Projects } from './components/Projects';
 import { Skills } from './components/Skills';
+import { ZenCam } from './components/ZenCam';
 
 export default function App() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
 
       <main id="main-content">
         <Hero />
+        <ZenCam />
         <Projects />
         <About />
         <Skills />
